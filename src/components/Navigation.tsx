@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const navItems = [
   { name: 'Home', href: '#hero' },
@@ -66,6 +66,13 @@ export const Navigation: React.FC = () => {
               ))}
             </div>
 
+            <Link
+              to="/admin"
+              className="hidden md:inline-flex text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Admin
+            </Link>
+
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -89,6 +96,13 @@ export const Navigation: React.FC = () => {
                   {item.name}
                 </button>
               ))}
+              <Link
+                to="/admin"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+              >
+                Admin
+              </Link>
             </div>
           </div>
         )}
